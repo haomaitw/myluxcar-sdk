@@ -52,6 +52,15 @@
 | [widget-departure](examples/widget-departure) | 中控小工具：倒數、三種尺寸、點選後開啟設定 |
 | [widget-trip](examples/widget-trip) | 儀表小工具：進度、三種尺寸、缺少資料時的呈現 |
 
+## 相關專案
+
+可自由選用，不是送審的必要條件。
+
+| 專案 | 用途 |
+|---|---|
+| [myluxcar-ui](https://github.com/haomaitw/myluxcar-ui) | App 畫面用的按鈕、滑桿、視窗、動效與圖示 |
+| [myluxcar-lrc](https://github.com/haomaitw/myluxcar-lrc) | 同步歌詞解析與播放計時，不含歌詞 |
+
 ## 參與
 
 - 發現錯誤或想提出新想法：到 **Issues** 選擇表單。
