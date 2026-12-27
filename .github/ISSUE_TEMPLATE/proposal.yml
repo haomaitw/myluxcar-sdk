@@ -1,0 +1,17 @@
+name: 提案
+description: 新增資料欄位、元件或修改規則
+body:
+  - type: textarea
+    id: problem
+    attributes: {label: 要解決的問題, description: 請至少說明兩個具體用途}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: 現有標準為何不足}
+    validations: {required: true}
+  - type: textarea
+    id: impact
+    attributes: {label: 對行車專注與隱私的影響, description: 請一併說明沒有資料時如何呈現}
+    validations: {required: true}
+  - type: markdown
+    attributes: {value: "車輛控制、識別資料與放寬行駛中限制的提案不會採用。"}

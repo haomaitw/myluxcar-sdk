@@ -1,0 +1,27 @@
+{
+  "spec": "1.0",
+  "package": "app.myluxcar.sample.departure",
+  "name": "出發倒數",
+  "summary": "顯示距離出發的時間與目前電量",
+  "developer": { "name": "範例開發者", "contact": "dev@example.com" },
+  "category": "travel",
+  "network": [],
+  "data": [
+    { "field": "battery", "purpose": "出發前確認電量", "leavesDevice": false },
+    { "field": "range", "purpose": "出發前確認續航里程", "leavesDevice": false }
+  ],
+  "app": { "activity": ".MainActivity", "driving": "parkedOnly" },
+  "widgetService": ".Widgets",
+  "widgets": [
+    {
+      "id": "departure",
+      "title": "出發倒數",
+      "summary": "距離出發的時間",
+      "surface": "center",
+      "sizes": ["1x1", "2x1", "2x2"],
+      "refresh": 300,
+      "driving": "show",
+      "tap": "open"
+    }
+  ]
+}

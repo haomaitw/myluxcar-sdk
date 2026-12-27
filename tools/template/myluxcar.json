@@ -1,0 +1,26 @@
+{
+  "spec": "1.0",
+  "package": "{{PKG}}",
+  "name": "{{NAME}}",
+  "summary": "請填寫這個小工具的用途",
+  "developer": { "name": "開發者名稱", "contact": "dev@example.com" },
+  "category": "tool",
+  "network": [],
+  "data": [
+    { "field": "battery", "purpose": "請填寫使用電量的用途", "leavesDevice": false }
+  ],
+  "app": { "activity": ".MainActivity", "driving": "parkedOnly" },
+  "widgetService": ".Widgets",
+  "widgets": [
+    {
+      "id": "main",
+      "title": "目前電量",
+      "summary": "顯示目前電量",
+      "surface": "{{SURFACE}}",
+      "sizes": [{{SIZES}}],
+      "refresh": 300,
+      "driving": "show",
+      "tap": "{{TAP}}"
+    }
+  ]
+}

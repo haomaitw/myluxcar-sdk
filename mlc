@@ -1,0 +1,5 @@
+#!/bin/bash
+# 檢查與預覽工具。先執行一次 ./build.sh 產生 out/mlc.jar。
+D="$(cd "$(dirname "$0")" && pwd)"
+[ -f "$D/out/mlc.jar" ] || { echo "請先執行 ./build.sh" >&2; exit 2; }
+exec "${JAVA_HOME:+$JAVA_HOME/bin/}java" -jar "$D/out/mlc.jar" "$@"

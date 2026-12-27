@@ -1,0 +1,13 @@
+{
+  "spec": "1.0",
+  "package": "app.myluxcar.sample.parking",
+  "name": "停車計時",
+  "summary": "記錄停車時間並估算費用",
+  "developer": { "name": "範例開發者", "contact": "dev@example.com" },
+  "category": "parking",
+  "network": [],
+  "data": [
+    { "field": "battery", "purpose": "記錄停車開始時的電量", "leavesDevice": false }
+  ],
+  "app": { "activity": ".MainActivity", "driving": "parkedOnly" }
+}

@@ -1,0 +1,27 @@
+{
+  "spec": "1.0",
+  "package": "app.myluxcar.sample.trip",
+  "name": "行程目標",
+  "summary": "於儀表顯示本次行程的完成進度",
+  "developer": { "name": "範例開發者", "contact": "dev@example.com" },
+  "category": "travel",
+  "network": [],
+  "data": [
+    { "field": "trip", "purpose": "計算本次行程的完成進度", "leavesDevice": false },
+    { "field": "range", "purpose": "與剩餘里程一併顯示", "leavesDevice": false }
+  ],
+  "app": { "activity": ".MainActivity", "driving": "parkedOnly" },
+  "widgetService": ".Widgets",
+  "widgets": [
+    {
+      "id": "goal",
+      "title": "行程目標",
+      "summary": "本次行程里程與目標",
+      "surface": "cluster",
+      "sizes": ["c1x2", "c1x3", "c2x3"],
+      "refresh": 60,
+      "driving": "show",
+      "tap": "none"
+    }
+  ]
+}
