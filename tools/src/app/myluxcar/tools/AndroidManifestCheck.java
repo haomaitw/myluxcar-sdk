@@ -17,6 +17,8 @@ import javax.xml.parsers.DocumentBuilderFactory;
 /** 比對 AndroidManifest.xml 與清單檔。 */
 final class AndroidManifestCheck {
     private static final String NS = "http://schemas.android.com/apk/res/android";
+    static final String ACTION_WIDGET = "app.myluxcar.action.WIDGET", PERMISSION_ROOT = "app.myluxcar.permission";
+    static final String[] DEFINES = {"permission", "permission-group", "permission-tree"};
     private static final String[] FORBIDDEN = {"SYSTEM_ALERT_WINDOW", "BIND_ACCESSIBILITY_SERVICE", "BIND_NOTIFICATION_LISTENER_SERVICE", "BIND_DEVICE_ADMIN", "REQUEST_INSTALL_PACKAGES",
             "REQUEST_DELETE_PACKAGES", "RECEIVE_BOOT_COMPLETED", "WAKE_LOCK", "FOREGROUND_SERVICE", "SCHEDULE_EXACT_ALARM", "USE_EXACT_ALARM", "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
             "WRITE_SETTINGS", "WRITE_SECURE_SETTINGS", "PACKAGE_USAGE_STATS", "QUERY_ALL_PACKAGES", "MANAGE_EXTERNAL_STORAGE", "ACCESS_BACKGROUND_LOCATION", "INTERACT_ACROSS_USERS", "READ_LOGS",
@@ -40,6 +42,12 @@ final class AndroidManifestCheck {
         if (!net && !m.hosts.isEmpty()) err(out, w, "清單檔 network 有主機，但沒有申請 INTERNET");
     }
 
+    /** 車機定義的權限名稱不可由 App 宣告；permission-tree 連上層名稱也不行。 */
+    static void defines(String tag, String name, List<Problem> out) {
+        boolean ours = name.equals(PERMISSION_ROOT) || name.startsWith(PERMISSION_ROOT + ".") || (tag.equals("permission-tree") && PERMISSION_ROOT.startsWith(name + "."));
+        if (ours) err(out, "AndroidManifest", "不可用 <" + tag + "> 宣告 " + name + "，這個名稱由車機定義");
+    }
+
     static void run(File f, ManifestCheck m, List<Problem> out) throws Exception {
         String w = "AndroidManifest";
         if (f == null) { err(out, w, "找不到 AndroidManifest.xml"); return; }
@@ -55,6 +63,7 @@ final class AndroidManifestCheck {
         List<String> perms = new ArrayList<>();
         for (String tag : new String[]{"uses-permission", "uses-permission-sdk-23"}) for (Element e : all(d, tag)) perms.add(a(e, "name"));
         permissions(perms, m, out);
+        for (String tag : DEFINES) for (Element e : all(d, tag)) defines(tag, a(e, "name"), out);
 
         for (Element e : all(d, "application")) {
             if ("true".equals(a(e, "usesCleartextTraffic"))) err(out, w, "不可開啟明文連線（usesCleartextTraffic）");
@@ -77,6 +86,9 @@ final class AndroidManifestCheck {
                 svc = true;
                 if (!"true".equals(a(e, "exported"))) err(out, w, "widgetService 必須設定 exported=\"true\"");
                 if (!Protocol.PERMISSION_BIND.equals(a(e, "permission"))) err(out, w, "widgetService 必須設定 permission=\"" + Protocol.PERMISSION_BIND + "\"");
+                boolean widget = false;
+                for (Element x : in(e, "action")) widget |= ACTION_WIDGET.equals(a(x, "name"));
+                if (!widget) err(out, w, "widgetService 必須在 intent-filter 宣告 " + ACTION_WIDGET);
                 if (!a(e, "foregroundServiceType").isEmpty()) err(out, w, "小工具不可使用前景 Service");
             } else if ("true".equals(a(e, "exported"))) warn(out, w, "對外開放的 Service「" + a(e, "name") + "」送審時必須說明用途");
         }

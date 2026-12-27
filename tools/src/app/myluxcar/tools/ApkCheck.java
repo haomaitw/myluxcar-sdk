@@ -51,6 +51,9 @@ final class ApkCheck {
             Matcher q = Pattern.compile("uses-permission(?:-sdk-23)?: name='([^']+)'").matcher(b);
             while (q.find()) perms.add(q.group(1));
             AndroidManifestCheck.permissions(perms, m, p);
+            String x = run(tool("aapt2"), "dump", "xmltree", "--file", "AndroidManifest.xml", apk.getPath());
+            if (x == null) AndroidManifestCheck.err(p, w, "無法讀取 APK 內的 AndroidManifest");
+            else tree(x, m, p);
             if (m.activity != null) {                                         // 車機以 App 主畫面開啟，兩者必須是同一個
                 String main = one(b, "launchable-activity: name='([^']+)'"), act = m.activity.startsWith(".") ? m.pkg + m.activity : m.activity;
                 if (!act.equals(main)) AndroidManifestCheck.err(p, w, "app.activity 必須是 App 的主畫面（MAIN／LAUNCHER），目前是 " + main);
@@ -60,6 +63,22 @@ final class ApkCheck {
         boolean ok = !Problem.anyError(p);
         System.out.println(apk.getName() + "：" + (ok ? "通過" : "未通過") + "（" + apk.length() / 1024 + " KB）");
         return ok;
+    }
+    /** 讀編譯後的 AndroidManifest：程式庫合併進來的宣告只有在這裡才看得到。 */
+    private static void tree(String x, ManifestCheck m, List<Problem> p) {
+        String tag = "", svc = "", want = m.service == null ? null : m.service.startsWith(".") ? m.pkg + m.service : m.service;
+        boolean widget = false;
+        Pattern el = Pattern.compile("^\\s*E: ([\\w-]+)"), nm = Pattern.compile("^\\s*A: \\S*:name\\(0x01010003\\)=\"([^\"]*)\"");
+        for (String l : x.split("\n")) {
+            Matcher e = el.matcher(l);
+            if (e.find()) { tag = e.group(1); if (tag.matches("activity|activity-alias|receiver|provider|service")) svc = ""; continue; }
+            Matcher n = nm.matcher(l); if (!n.find()) continue;
+            String v = n.group(1);
+            if (tag.equals("service")) svc = v.startsWith(".") ? m.pkg + v : v.contains(".") ? v : m.pkg + "." + v;
+            else if (tag.equals("action") && svc.equals(want) && v.equals(AndroidManifestCheck.ACTION_WIDGET)) widget = true;
+            else for (String t : AndroidManifestCheck.DEFINES) if (t.equals(tag)) AndroidManifestCheck.defines(tag, v, p);
+        }
+        if (want != null && !widget) AndroidManifestCheck.err(p, "APK", "widgetService 必須在 intent-filter 宣告 " + AndroidManifestCheck.ACTION_WIDGET);
     }
     private static byte[] bytes(ZipFile z, ZipEntry e) throws Exception { try (InputStream i = z.getInputStream(e)) { return i.readAllBytes(); } }
     private static String one(String s, String re) { Matcher m = Pattern.compile(re).matcher(s); return m.find() ? m.group(1) : null; }

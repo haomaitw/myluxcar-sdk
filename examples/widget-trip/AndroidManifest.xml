@@ -19,6 +19,10 @@
         <service
             android:name=".Widgets"
             android:exported="true"
-            android:permission="app.myluxcar.permission.BIND_WIDGET" />
+            android:permission="app.myluxcar.permission.BIND_WIDGET">
+            <intent-filter>
+                <action android:name="app.myluxcar.action.WIDGET" />
+            </intent-filter>
+        </service>
     </application>
 </manifest>
