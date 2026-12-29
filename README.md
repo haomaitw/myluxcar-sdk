@@ -1,3 +1,15 @@
+<p align="center"><img src="images/banner.png" alt="MyLuxCar 開發標準與 SDK" width="100%"></p>
+
+<p align="center">
+<a href="docs/第一個小工具.md"><b>10 分鐘教學</b></a>　・　
+<a href="docs/API參考.md"><b>API 參考</b></a>　・　
+<a href="docs/規格.md"><b>規格</b></a>　・　
+<a href="AGENTS.md"><b>AI 開工指引</b></a>　・　
+<a href="https://github.com/haomaitw/myluxcar-community"><b>社群</b></a>
+</p>
+
+[![自動檢查](https://github.com/haomaitw/myluxcar-sdk/actions/workflows/build.yml/badge.svg)](https://github.com/haomaitw/myluxcar-sdk/actions/workflows/build.yml)
+
 # MyLuxCar 開放標準 1.0（草案）
 
 為 MyLuxCar 製作 App、中控小工具與儀表小工具。任何人都可以參與。
@@ -33,6 +45,21 @@
 ```
 
 三個範例的安裝檔位於 `out/`，預覽圖位於 `out/preview/`。
+
+## 第一個小工具
+
+```java
+public static WidgetContent build(WidgetRequest r) {
+    Integer km = r.car.integer(CarField.RANGE);          // 未同意或讀不到時為 null
+    return WidgetContent.titled("續航")
+            .value(km == null ? null : String.valueOf(km))
+            .unit("km");
+}
+```
+
+<img src="images/first-widget.png" alt="續航小工具的深色與淺色預覽" width="100%">
+
+完整步驟見[教學：第一個小工具](docs/第一個小工具.md)。使用 AI 工具開發時，請先讓它閱讀 [AGENTS.md](AGENTS.md)。
 
 ## 文件
 
