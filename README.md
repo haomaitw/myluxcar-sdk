@@ -38,6 +38,8 @@
 
 | 內容 | 文件 |
 |---|---|
+| 10 分鐘完成第一個小工具 | [教學：第一個小工具](docs/第一個小工具.md) |
+| 類別、方法、尺寸與車輛資料一覽 | [API 參考](docs/API參考.md) |
 | 從範例開始製作自己的 App 或小工具 | [開發指引](docs/開發指引.md) |
 | 清單檔、內容欄位、尺寸、資料、限制 | [規格](docs/規格.md) |
 | 版面、文字、色彩、行駛中的呈現方式 | [設計準則](docs/設計準則.md) |
@@ -59,6 +61,8 @@
 | 專案 | 用途 |
 |---|---|
 | [myluxcar-ui](https://github.com/haomaitw/myluxcar-ui) | App 畫面用的按鈕、滑桿、視窗、動效與圖示 |
+| [myluxcar-community](https://github.com/haomaitw/myluxcar-community) | 專案總覽、參與方式與投稿規範 |
+| [myluxcar-installer](https://github.com/haomaitw/myluxcar-installer) | 個人化介面的電腦安裝程式與教學 |
 | [myluxcar-lrc](https://github.com/haomaitw/myluxcar-lrc) | 同步歌詞解析與播放計時，不含歌詞 |
 
 ## 參與

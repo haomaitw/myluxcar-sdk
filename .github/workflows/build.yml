@@ -1,0 +1,12 @@
+name: build
+on: [push, pull_request, workflow_dispatch]
+permissions: {contents: read}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: "17"}
+      - run: sudo apt-get update -q && sudo apt-get install -qy fonts-noto-cjk
+      - run: ./build.sh
